@@ -1,0 +1,12 @@
+# The API key must never go into the image or the Cloud Build upload.
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+public/app.js
+public/app.js.map
+.git/
+HANDOFF.md
+*.log
+.DS_Store

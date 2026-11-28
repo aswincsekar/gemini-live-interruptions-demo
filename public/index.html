@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gemini Live: interruptions demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="pill pill-yellow">DevFest Indore 2026</span>
+        <h1>A Gemini voice agent that handles interruptions</h1>
+      </div>
+      <div class="actions">
+        <span id="mode" class="pill">LIVE</span>
+        <span id="status" class="pill status-idle">Not connected</span>
+        <button id="mute" class="btn" disabled>Mute mic</button>
+        <button id="connect" class="btn btn-primary">Start</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main class="grid">
+      <section class="panel settings" aria-label="Settings">
+        <h2>Settings</h2>
+        <label class="field" id="passcode-field" hidden>Passcode, needed for Start
+          <input type="password" id="passcode" autocomplete="off" />
+        </label>
+
+        <h3>Client</h3>
+        <label class="check"><input type="checkbox" id="flush" checked /> Flush playback on <code>interrupted</code></label>
+        <label class="check"><input type="checkbox" id="hold" checked /> Hold a booking when the user interrupts</label>
+
+        <h3>Microphone <span class="needs">new session</span></h3>
+        <label class="check"><input type="checkbox" id="echo" checked /> Echo cancellation</label>
+
+        <h3>Server VAD <span class="needs">new session</span></h3>
+        <div class="pair">
+          <label class="field">Start sensitivity
+            <select id="start-sensitivity"><option value="HIGH">High</option><option value="LOW">Low</option></select>
+          </label>
+          <label class="field">End sensitivity
+            <select id="end-sensitivity"><option value="HIGH">High</option><option value="LOW">Low</option></select>
+          </label>
+        </div>
+        <div class="pair">
+          <label class="field">Prefix, ms
+            <input type="number" id="prefix" min="0" max="2000" step="20" placeholder="default" />
+          </label>
+          <label class="field">Silence, ms
+            <input type="number" id="silence" min="0" max="5000" step="100" placeholder="default" />
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="interruptions" checked /> Allow interruptions</label>
+
+        <h3>Tools <span class="needs">new session</span></h3>
+        <label class="field"><code>book_load</code> runs as
+          <select id="behavior"><option value="NON_BLOCKING">Non-blocking</option><option value="BLOCKING">Blocking</option></select>
+        </label>
+
+        <button id="apply" class="btn btn-wide" disabled>Apply and reconnect</button>
+      </section>
+
+      <section class="panel stage" aria-label="Demo">
+        <div class="acts" role="tablist">
+          <button class="act" data-act="1" role="tab">1 · Barge-in</button>
+          <button class="act" data-act="2" role="tab">2 · False triggers</button>
+          <button class="act" data-act="3" role="tab">3 · Tool call</button>
+        </div>
+        <div id="hint" class="hint"></div>
+
+        <div class="meters">
+          <div class="meter">
+            <div class="meter-label"><span>Microphone</span><span id="mic-value"></span></div>
+            <div class="bar"><div id="mic-bar" class="fill fill-blue"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label"><span>Agent audio in the client queue: sent, but not played</span><span id="queue-value">0.0 s</span></div>
+            <div class="bar"><div id="queue-bar" class="fill fill-yellow"></div></div>
+          </div>
+          <div id="flash" class="flash" hidden></div>
+        </div>
+
+        <div id="jobs" class="jobs"></div>
+
+        <h2>Conversation</h2>
+        <ol id="transcript" class="transcript"></ol>
+      </section>
+
+      <section class="panel events" aria-label="Events">
+        <div class="events-head">
+          <h2>Server and client events</h2>
+          <button id="clear" class="btn btn-small">Clear</button>
+        </div>
+        <ol id="log" class="log"></ol>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

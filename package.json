@@ -1,0 +1,30 @@
+{
+  "name": "gemini-live-interruptions-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Gemini Live API voice agent that handles interruptions. Demo for DevFest Indore 2026. Runs on Google Cloud Run.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:client": "esbuild src/client/main.ts --bundle --format=esm --target=es2022 --minify --sourcemap --outfile=public/app.js",
+    "build:server": "esbuild src/server/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.js",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node dist/server.js",
+    "dev": "npm run build && node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
